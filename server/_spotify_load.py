@@ -3,6 +3,7 @@ from spotify_scraper import SpotifyClient
 from _to_youtube import to_youtube
 import math
 import threading
+from _lock import get_lock
 
 def response_in_progress(self, est):
     response = f'{{"status": "processing", "est_minutes": {est}}}'
@@ -13,8 +14,6 @@ def response_in_progress(self, est):
     self.wfile.write(response.encode("utf-8"))
 
 def spotify_load(playlist_id: str, self):
-    global in_progress
-    in_progress.append(playlist_id)
     with SpotifyClient() as client:
         playlist_url = f"https://open.spotify.com/playlist/{playlist_id}"
         output_file = f"spotify/{playlist_id}.json"
@@ -36,9 +35,11 @@ def spotify_load(playlist_id: str, self):
 
         est = math.ceil(len(song_names) / 45)
         
-        if playlist_id in in_progress:
+        if get_lock(playlist_id):
+            pass
+        else:
             response_in_progress(self, est)
-        return
+            return
         
         print(f"Estimated: {est}", flush=True)
         
