@@ -17,12 +17,17 @@ def spotify_load(playlist_id: str, self):
         
         output_data = {"songs": song_names}
 
-        with open(output_file, 'w', encoding='utf-8') as f:
-            json.dump(output_data, f, indent=4, ensure_ascii=False)
-        
-        print(f"✔ {len(song_names)} Songs in '{output_file}' gespeichert.", flush=True)
-
-        converted_data = to_youtube(output_file, playlist_id)
+        with open(output_file, 'r', encoding='utf-8') as f:
+            old_data = json.load(f)
+        if not old_data == output_data:
+            with open(output_file, 'w', encoding='utf-8') as f:
+                json.dump(output_data, f, indent=4, ensure_ascii=False)
+            print(f"✔ {len(song_names)} Songs in '{output_file}' gespeichert.", flush=True)
+            converted_data = to_youtube(output_file, playlist_id)
+        else:
+            print(f"✔ Keine änderungen in '{output_file}'.", flush=True)
+            with open(f"youtube/{playlist_id}.json", 'r', encoding='utf-8') as f:
+                converted_data = json.load(f)
         
         response = json.dumps(converted_data).encode("utf-8")
 
