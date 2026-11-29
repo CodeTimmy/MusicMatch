@@ -2,6 +2,7 @@ import yt_dlp
 import json
 
 def to_youtube(file, name):
+    global in_progress
     print(f"▶ Starting conversion for {name} ({file}).", flush=True)
     with open(file, 'r', encoding='utf-8') as f:
         input = json.load(f)
