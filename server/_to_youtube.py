@@ -17,4 +17,8 @@ def to_youtube(file, name):
     with open(f"youtube/{name}.json", 'w', encoding='utf-8') as f:
         json.dump(output_json, f, indent=4, ensure_ascii=False)
     print(f"✔ Converted {len(output)} songs.", flush=True)
+    try:
+        in_progress.remove(name)
+    except:
+        pass
     return output_json
