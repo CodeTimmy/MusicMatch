@@ -2,6 +2,7 @@ import yt_dlp
 import json
 
 def to_youtube(file, name):
+    print(f"Starting conversion for {name} ({file}).", flush=True)
     with open(file, 'r', encoding='utf-8') as f:
         input = json.load(f)
         output = []
@@ -14,4 +15,5 @@ def to_youtube(file, name):
     output_json = {"ids": output}
     with open(f"youtube/{name}.json", 'w', encoding='utf-8') as f:
         json.dump(output_json, f, indent=4, ensure_ascii=False)
+    print(f"✔ Converted {len(output)} songs.", flush=True)
     return output_json
