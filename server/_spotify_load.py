@@ -7,7 +7,7 @@ import threading
 in_progress = []
 
 def response_in_progress(self, est):
-    response = f'{{"status": "processing", "estimated": {est}}}'
+    response = f'{{"status": "processing", "est_minutes": {est}}}'
     self.send_response(202)
     self.send_header("Content-Type", "application/json")
     self.send_header("Content-Length", str(len(response.encode("utf-8"))))
