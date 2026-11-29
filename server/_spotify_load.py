@@ -2,6 +2,7 @@ import json
 from spotify_scraper import SpotifyClient
 from _to_youtube import to_youtube
 import math
+import threading
 
 in_progress = []
 
@@ -49,7 +50,9 @@ def spotify_load(playlist_id: str, self):
                 json.dump(output_data, f, indent=4, ensure_ascii=False)
             print(f"✔ {len(song_names)} Songs in '{output_file}' gespeichert.", flush=True)
             if est >= 2:
+                threading.Thread(target=to_youtube, args=(output_file, playlist_id), daemon=True)
                 response_in_progress(self, est)
+                return
             converted_data = to_youtube(output_file, playlist_id)
         else:
             print(f"✔ Keine änderungen in '{output_file}'.", flush=True)
@@ -59,16 +62,15 @@ def spotify_load(playlist_id: str, self):
             except:
                 print(f"❌ 'youtube/{playlist_id}.json' broken or not found.")
                 if est >= 2:
+                    threading.Thread(target=to_youtube, args=(output_file, playlist_id), daemon=True)
                     response_in_progress(self, est)
+                    return
                 converted_data = to_youtube(output_file, playlist_id)
 
-        try:
-            response = json.dumps(converted_data).encode("utf-8")
+        response = json.dumps(converted_data).encode("utf-8")
 
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(response)))
-            self.end_headers()
-            self.wfile.write(response)
-        except:
-            pass
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(response)))
+        self.end_headers()
+        self.wfile.write(response)
