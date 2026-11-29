@@ -1,7 +1,6 @@
 import json
 from spotify_scraper import SpotifyClient
 from _to_youtube import to_youtube
-import os
 
 def spotify_load(playlist_id: str, self):
     with SpotifyClient() as client:
@@ -18,7 +17,6 @@ def spotify_load(playlist_id: str, self):
         
         output_data = {"songs": song_names}
 
-        os.makedirs('spotify', exist_ok=True)
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(output_data, f, indent=4, ensure_ascii=False)
         
