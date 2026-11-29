@@ -50,7 +50,7 @@ def spotify_load(playlist_id: str, self):
                 json.dump(output_data, f, indent=4, ensure_ascii=False)
             print(f"✔ {len(song_names)} Songs in '{output_file}' gespeichert.", flush=True)
             if est >= 2:
-                threading.Thread(target=to_youtube, args=(output_file, playlist_id), daemon=True)
+                threading.Thread(target=to_youtube, args=(output_file, playlist_id), daemon=True).start()
                 response_in_progress(self, est)
                 return
             converted_data = to_youtube(output_file, playlist_id)
@@ -62,7 +62,7 @@ def spotify_load(playlist_id: str, self):
             except:
                 print(f"❌ 'youtube/{playlist_id}.json' broken or not found.", flush=True)
                 if est >= 2:
-                    threading.Thread(target=to_youtube, args=(output_file, playlist_id), daemon=True)
+                    threading.Thread(target=to_youtube, args=(output_file, playlist_id), daemon=True).start()
                     response_in_progress(self, est)
                     return
                 converted_data = to_youtube(output_file, playlist_id)
