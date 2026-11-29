@@ -1,5 +1,6 @@
 import yt_dlp
 import json
+from _lock import release_lock
 
 def to_youtube(file, name):
     print(f"▶ Starting conversion for {name} ({file}).", flush=True)
@@ -18,8 +19,5 @@ def to_youtube(file, name):
     with open(f"youtube/{name}.json", 'w', encoding='utf-8') as f:
         json.dump(output_json, f, indent=4, ensure_ascii=False)
     print(f"✔ Converted {len(output)} songs.", flush=True)
-    try:
-        in_progress.remove(name)
-    except:
-        pass
+    release_lock(name)
     return output_json
