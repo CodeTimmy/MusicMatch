@@ -24,8 +24,12 @@ def spotify_load(playlist_id: str, self):
         
         output_data = {"songs": song_names}
 
-        with open(output_file, 'r', encoding='utf-8') as f:
-            old_data = json.load(f)
+        try:
+            with open(output_file, 'r', encoding='utf-8') as f:
+                old_data = json.load(f)
+        except:
+            old_data = "None"
+        
         if not old_data == output_data:
             with open(output_file, 'w', encoding='utf-8') as f:
                 json.dump(output_data, f, indent=4, ensure_ascii=False)
