@@ -1,4 +1,5 @@
 from _api import start_api
+import os
 
 if __name__ == "__main__":
     print("Music Match - Server  Copyright (C) 2026  CodeTimmy")
