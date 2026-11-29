@@ -37,8 +37,12 @@ def spotify_load(playlist_id: str, self):
             converted_data = to_youtube(output_file, playlist_id)
         else:
             print(f"✔ Keine änderungen in '{output_file}'.", flush=True)
-            with open(f"youtube/{playlist_id}.json", 'r', encoding='utf-8') as f:
-                converted_data = json.load(f)
+            try:
+                with open(f"youtube/{playlist_id}.json", 'r', encoding='utf-8') as f:
+                    converted_data = json.load(f)
+            except:
+                print(f"❌ 'youtube/{playlist_id}.json' broken or not found.")
+                converted_data = to_youtube(output_file, playlist_id)
         
         response = json.dumps(converted_data).encode("utf-8")
 
