@@ -14,6 +14,7 @@ def spotify_load(playlist_id: str, self):
             self.send_header("Content-Type", "text/plain; charset=utf-8")
             self.end_headers()
             self.wfile.write(b"Playlist not available! Is it set public?")
+            return
         
         song_names = []
         for entry in playlist.tracks:
