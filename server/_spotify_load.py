@@ -4,8 +4,6 @@ from _to_youtube import to_youtube
 import math
 import threading
 
-in_progress = []
-
 def response_in_progress(self, est):
     response = f'{{"status": "processing", "est_minutes": {est}}}'
     self.send_response(202)
