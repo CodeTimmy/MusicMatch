@@ -10,8 +10,8 @@ def to_youtube(file, name):
             with yt_dlp.YoutubeDL({"quiet": True, "extract_flat": True}) as ydl:
                 info = ydl.extract_info(f"ytsearch3:{song_name}", download=False)
                 result = info["entries"][0]
-                print("- ", result["title"], flush=True)
-                print(" ↪ ", result["id"], flush=True)
+                print(f"- {song_name}")
+                print(f"↪ {result["id"]} - {result["title"]}", flush=True)
                 output.append(result["id"])
     output_json = {"ids": output}
     with open(f"youtube/{name}.json", 'w', encoding='utf-8') as f:
