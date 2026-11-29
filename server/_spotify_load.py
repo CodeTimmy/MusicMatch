@@ -34,6 +34,7 @@ def spotify_load(playlist_id: str, self):
             song_names.append(f"{artist} - {track.name}")
 
         est = math.ceil(len(song_names) / 45)
+        print(f"Estimated: {est}")
         
         output_data = {"songs": song_names}
 
