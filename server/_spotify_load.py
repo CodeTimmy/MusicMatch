@@ -1,6 +1,7 @@
 import json
 from spotify_scraper import SpotifyClient
 from _to_youtube import to_youtube
+import os
 
 def spotify_load(playlist_id: str, self):
     with SpotifyClient() as client:
