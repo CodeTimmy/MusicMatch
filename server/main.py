@@ -15,5 +15,8 @@ if __name__ == "__main__":
     print("")
     print("", flush=True)
 
+    os.makedirs("spotify", exist_ok=True)
+    os.makedirs("youtube", exist_ok=True)
+    
     print("▶ starting API", flush=True)
     start_api()
