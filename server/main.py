@@ -18,6 +18,8 @@ if __name__ == "__main__":
 
     os.makedirs("spotify", exist_ok=True)
     os.makedirs("youtube", exist_ok=True)
+
+    in_progress = []
     
     print("▶ starting API", flush=True)
     start_api()
