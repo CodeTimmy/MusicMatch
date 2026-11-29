@@ -8,7 +8,7 @@ def to_youtube(file, name):
         for song_name in input["songs"]:
             with yt_dlp.YoutubeDL({"quiet": True, "extract_flat": True}) as ydl:
                 info = ydl.extract_info(f"ytsearch3:{song_name}", download=False)
-                result = info["entries"][0]:
+                result = info["entries"][0]
                 print(result["title"], result["id"])
                 output.append(result["id"])
     output_json = {"ids": output}
