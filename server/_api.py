@@ -19,7 +19,7 @@ def start_api():
             if self.path.startswith("/api/download"):
                 # Einzelnen Wert holen (mit Default, falls nicht vorhanden)
                 playlist_id = params.get("id", [None])[0]
-                source = params.get("source", [None])[0]
+                source = str(params.get("source", [None])[0])
 
                 # Optional: fehlenden Parameter abfangen
                 if (playlist_id is None) or (source is None):
