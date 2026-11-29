@@ -6,7 +6,7 @@ from _spotify_load import spotify_load
 def start_api():
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            print(f"{self.client_address[0]} send reqest {self.path}", flush=True)
+            print(f"▶ {self.client_address[0]} send reqest {self.path}", flush=True)
             # self.path == "/download?id=abc123&source=spotify"
             if not self.path.startswith("/api"):
                 self.send_response(301)                 # 302 = temporär, 301 = permanent
