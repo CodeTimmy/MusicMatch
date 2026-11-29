@@ -35,7 +35,7 @@ def spotify_load(playlist_id: str, self):
             song_names.append(f"{artist} - {track.name}")
 
         est = math.ceil(len(song_names) / 45)
-        print(f"Estimated: {est}")
+        print(f"Estimated: {est}", flush=True)
         
         output_data = {"songs": song_names}
 
@@ -60,7 +60,7 @@ def spotify_load(playlist_id: str, self):
                 with open(f"youtube/{playlist_id}.json", 'r', encoding='utf-8') as f:
                     converted_data = json.load(f)
             except:
-                print(f"❌ 'youtube/{playlist_id}.json' broken or not found.")
+                print(f"❌ 'youtube/{playlist_id}.json' broken or not found.", flush=True)
                 if est >= 2:
                     threading.Thread(target=to_youtube, args=(output_file, playlist_id), daemon=True)
                     response_in_progress(self, est)
