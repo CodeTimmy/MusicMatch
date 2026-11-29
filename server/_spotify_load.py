@@ -5,7 +5,7 @@ import math
 
 in_progress = []
 
-def response_in_progress(est):
+def response_in_progress(self, est):
     self.send_response(202)
     self.send_header("Content-Type", "text/plain; charset=utf-8")
     self.end_headers()
@@ -48,7 +48,7 @@ def spotify_load(playlist_id: str, self):
                 json.dump(output_data, f, indent=4, ensure_ascii=False)
             print(f"✔ {len(song_names)} Songs in '{output_file}' gespeichert.", flush=True)
             if est >= 2:
-                response_in_progress(est)
+                response_in_progress(self, est)
             converted_data = to_youtube(output_file, playlist_id)
         else:
             print(f"✔ Keine änderungen in '{output_file}'.", flush=True)
@@ -58,7 +58,7 @@ def spotify_load(playlist_id: str, self):
             except:
                 print(f"❌ 'youtube/{playlist_id}.json' broken or not found.")
                 if est >= 2:
-                    response_in_progress(est)
+                    response_in_progress(self, est)
                 converted_data = to_youtube(output_file, playlist_id)
 
         try:
