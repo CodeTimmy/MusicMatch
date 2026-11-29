@@ -30,7 +30,7 @@ def start_api():
                 else:
                     if source is "spotify":
                         spotify_load(playlist_id, self)
-                    else if source is "youtube":
+                    elif source is "youtube":
                         self.send_response(400)
                         self.send_header("Content-Type", "text/plain; charset=utf-8")
                         self.end_headers()
