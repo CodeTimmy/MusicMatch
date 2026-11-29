@@ -6,8 +6,14 @@ def spotify_load(playlist_id: str, self):
     with SpotifyClient() as client:
         playlist_url = f"https://open.spotify.com/playlist/{playlist_id}"
         output_file = f"spotify/{playlist_id}.json"
-        
-        playlist = client.get_playlist(playlist_url)
+
+        try:
+            playlist = client.get_playlist(playlist_url)
+        except:
+            self.send_response(400)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(b"Playlist not available! Is it set public?")
         
         song_names = []
         for entry in playlist.tracks:
