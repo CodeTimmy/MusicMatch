@@ -19,7 +19,7 @@ def start_api():
             if self.path.startswith("/api/download"):
                 # Einzelnen Wert holen (mit Default, falls nicht vorhanden)
                 playlist_id = params.get("id", [None])[0]
-                source = str(params.get("source", [None])[0])
+                source = params.get("source", [None])[0]
 
                 # Optional: fehlenden Parameter abfangen
                 if (playlist_id is None) or (source is None):
@@ -28,9 +28,9 @@ def start_api():
                     self.end_headers()
                     self.wfile.write(b"Missing parameters")
                 else:
-                    if source is "spotify":
+                    if source == "spotify":
                         spotify_load(playlist_id, self)
-                    elif source is "youtube":
+                    elif source == "youtube":
                         self.send_response(400)
                         self.send_header("Content-Type", "text/plain; charset=utf-8")
                         self.end_headers()
