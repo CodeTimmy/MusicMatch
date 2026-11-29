@@ -24,7 +24,7 @@ def spotify_load(playlist_id: str, self):
         
         print(f"✔ {len(song_names)} Songs in '{output_file}' gespeichert.", flush=True)
 
-        converted_data = output_json(output_file, playlist_id)
+        converted_data = to_youtube(output_file, playlist_id)
         
         response = json.dumps(converted_data).encode("utf-8")
 
